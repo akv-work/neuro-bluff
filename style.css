@@ -1,9 +1,13 @@
-:root{--bg:#eef1fb;--ink:#17174a;--hot:#c2186f;--card:#fff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#14142e;--ink:#eef1fb;--hot:#ff7ab8;--card:#22224a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Verdana,sans-serif}
-header,main{max-width:640px;margin:auto;padding:16px}header{display:flex;justify-content:space-between}a{color:inherit}
-h2{font:700 1.5rem/1.25 Georgia,serif}img{max-width:100%}
-input,select,textarea,button{font:inherit;width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
-input[type=checkbox]{width:auto;margin-right:8px}textarea{min-height:220px;font-size:14px}
-button{cursor:pointer;font-weight:700}button:disabled{opacity:.4}.main{background:var(--hot);color:var(--bg);border-color:var(--hot)}
-.truth{border:3px solid var(--hot)}.box{background:var(--card);padding:10px;border-radius:8px;margin:8px 0}.code{font-size:2.5rem;letter-spacing:.2em}
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&family=Unbounded:wght@700&display=swap');
+:root{--bg:#2a1570;--card:#fff;--ink:#1c1240;--on:#fff;--hot:#ffd23f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--on);font:18px/1.45 'Golos Text',sans-serif}
+header,main{max-width:680px;margin:auto;padding:14px 18px}header{display:flex;justify-content:space-between;gap:8px}header a{color:inherit;text-decoration:none}header>a{font:700 1.2rem Unbounded,sans-serif;color:var(--hot)}nav{font-size:.8rem}
+h2{font:700 1.3rem/1.35 Unbounded,sans-serif}img{max-width:100%;border-radius:12px}label{display:block;margin-top:10px}
+input,select,button{font:inherit;width:100%;padding:14px;margin:6px 0;border:0;border-radius:14px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px;margin-right:10px;vertical-align:middle}
+button{font-weight:700;cursor:pointer;box-shadow:0 5px 0 #0006}button:active{transform:translateY(3px);box-shadow:0 2px 0 #0006}button:disabled{opacity:.35}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.main{background:var(--hot)}
+.opts{display:grid;gap:4px 12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.opts button{min-height:76px;background:#8be9ff}.opts button:nth-child(4n+2){background:#ffa8d0}.opts button:nth-child(4n+3){background:#b8f27c}.opts button:nth-child(4n){background:#ffc27a}
+.box{background:var(--card);color:var(--ink);padding:12px 16px;border-radius:14px;margin:8px 0}.box button{width:auto;padding:6px 12px;margin:6px 8px 4px 0;background:#e8e4f8}
+.truth{background:var(--hot)}.code{font:700 2rem Unbounded,sans-serif;letter-spacing:.15em;color:var(--hot)}
