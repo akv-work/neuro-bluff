@@ -1,2 +1,26 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Нейро-Блеф</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="#/play">Нейро-Блеф</a><nav><a href="#/host">Ведущий</a> <a href="#/admin">Админ</a></nav></header><main id="app">Загрузка…</main><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Нейро-Блеф — party-игра про NLP, CV и ML: придумайте правдоподобный фейк, найдите правду и переиграйте Нейросеть.">
+<title>Нейро-Блеф — игра про нейросети</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#/play">Нейро<span>Блеф</span></a>
+  <nav>
+    <a href="#/play">Играть</a>
+    <a href="#/host">Ведущий</a>
+    <a href="#/admin">Админ</a>
+  </nav>
+</header>
+<main id="app"><div class="loading">Загрузка…</div></main>
+<noscript><div class="card err">Для игры нужен включённый JavaScript.</div></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

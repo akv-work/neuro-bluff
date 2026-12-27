@@ -9,7 +9,8 @@
    "$uid": {
     ".read": "auth.uid === $uid || root.child('admins').child(auth.uid).exists()",
     ".write": "root.child('admins').child(auth.uid).exists()"
-   }
+   },
+   ".read": "root.child('admins').child(auth.uid).exists()"
   },
   "questions": {
    ".read": "root.child('admins').child(auth.uid).exists() || root.child('hosts').child(auth.uid).exists()",
@@ -38,6 +39,7 @@
     },
     "answers": {
      ".read": "root.child('rooms/'+$code+'/meta/host').val() === auth.uid",
+     ".write": "root.child('rooms/'+$code+'/meta/host').val() === auth.uid",
      "$r": {
       "$uid": {
        ".read": "auth.uid === $uid",
@@ -48,14 +50,21 @@
     },
     "votes": {
      ".read": "root.child('rooms/'+$code+'/meta/host').val() === auth.uid",
+     ".write": "root.child('rooms/'+$code+'/meta/host').val() === auth.uid",
      "$r": {
       "$uid": {
        ".read": "auth.uid === $uid",
        ".write": "auth.uid === $uid && !data.exists() && root.child('rooms/'+$code+'/pub/phase').val() === 'vote' && root.child('rooms/'+$code+'/pub/r').val() === $r && root.child('rooms/'+$code+'/players/'+auth.uid).exists()",
-       ".validate": "newData.child('o').isNumber()"
+       ".validate": "newData.child('o').isNumber() && (!newData.child('bet').exists() || newData.child('bet').isBoolean())"
       }
      }
     }
+   }
+  },
+  "users": {
+   ".read": "root.child('admins').child(auth.uid).exists()",
+   "$uid": {
+    ".write": "auth.uid === $uid"
    }
   }
  }
