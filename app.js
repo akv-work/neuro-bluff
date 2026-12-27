@@ -189,18 +189,19 @@ async function room(code,isHost){
   }
   async function score(){
     const {deck,i,map}=await read(P+'/secret'),q=Q[deck[i]],r='r'+i;
+    if(!map)throw Error('данные раунда потеряны — нажмите «Дальше» ещё раз');
     const votes=await read(`${P}/votes/${r}`)||{};
     const sc={...S.pub.scores},used={...S.pub.betUsed},got=map.map(()=>[]);
     const add=(u,n)=>sc[u]=(sc[u]||0)+n;
-    map.forEach(o=>{if(o.truth)o.authors.forEach(u=>add(u,50))});
+    /* Firebase не хранит пустые массивы: authors может быть undefined */
+    map.forEach(o=>{if(o.truth)(o.authors||[]).forEach(u=>add(u,50))});
     for(const [u,v] of Object.entries(votes)){
       const o=map[v.o];if(!o||(o.authors||[]).includes(u))continue;
       const bet=v.bet&&!used[u];if(bet)used[u]=true;
       got[v.o].push(u);
       if(o.truth)add(u,bet?200:100);
       else{if(bet)add(u,-100);(o.authors||[]).forEach(a=>add(a,50));if(o.bot)add('bot',50)}
-    }
-    const name=u=>S.players[u]?.name||'игрок';
+    }    const name=u=>S.players[u]?.name||'игрок';
     const reveal={note:q.note||'',source:q.source||'',rows:map.map(o=>({t:o.t,truth:!!o.truth,by:[...(o.authors||[]).map(name),...(o.bot?['Нейросеть 🤖']:[])].join(', '),votes:'',empty:true}))};
     reveal.rows.forEach((row,k)=>{row.votes=got[k].map(name).join(', ')});
     await update(R(P+'/pub'),{phase:'reveal',reveal,scores:sc,betUsed:used});
@@ -227,7 +228,7 @@ async function room(code,isHost){
         const {deck,i,gid}=await read(P+'/secret');
         i+1<deck.length?await openRound(i+1,deck,gid):await update(R(P+'/pub'),{phase:'end'});
       }
-    }catch(e){advanced='';toast('Ошибка: '+e.message)}
+    }catch(e){advanced='';phaseAt=Date.now();toast('Ошибка: '+e.message)}
     finally{busy=false}
   }
 
@@ -251,7 +252,10 @@ async function room(code,isHost){
     if(S.pub.phase!==phaseSeen){phaseSeen=S.pub.phase;phaseAt=Date.now();advanced=''}
     draw();
   });
-  if(isHost){watch(P+'/answers',v=>S.answers=v||{});watch(P+'/votes',v=>S.votes=v||{})}
+  if(isHost){ /* перерисовка нужна, чтобы панель «кто сдал» обновлялась по чужим ответам/голосам */
+    watch(P+'/answers',v=>{S.answers=v||{};draw()});
+    watch(P+'/votes',v=>{S.votes=v||{};draw()});
+  }
 
   /* --- отрисовка --- */
   function draw(){
